@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The shop</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; color: #fff; padding: 1rem 2rem; font-size: 1.25rem; font-weight: 600; }
+  main { max-width: 56rem; margin: 2rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  button { border: 0; border-radius: .5rem; padding: .5rem .9rem; background: #2563eb; color: #fff; cursor: pointer; }
+  button:disabled { background: #cbd5e1; cursor: default; }
+  .muted { color: #64748b; font-size: .9rem; }
+  #error { color: #b91c1c; }
+</style>
+</head>
+<body>
+<header>The shop</header>
+<main>
+  <section><h2>Products</h2><div id="products">Loading…</div></section>
+  <aside><h2>Cart</h2><div id="cart" class="muted">Empty</div><p id="error"></p></aside>
+</main>
+<script>
+const money = (cents) => "$" + (cents / 100).toFixed(2);
+const $ = (id) => document.getElementById(id);
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || res.statusText);
+  return body;
+}
+
+function showCart(cart) {
+  $("cart").innerHTML = cart.items.length
+    ? cart.items.map((i) => `<div>${i.quantity} × ${i.name} <span class="muted">${money(i.subtotal)}</span></div>`).join("")
+      + `<p><strong>Total ${money(cart.total)}</strong></p>`
+    : "Empty";
+}
+
+async function add(id) {
+  $("error").textContent = "";
+  try {
+    showCart(await api("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) }));
+  } catch (err) {
+    $("error").textContent = err.message;
+  }
+}
+
+(async () => {
+  const { products } = await api("/api/products");
+  $("products").innerHTML = products.map((p) => `
+    <div class="card">
+      <div><strong>${p.name}</strong><div class="muted">${money(p.price)} · ${p.stock ? p.stock + " in stock" : "sold out"}</div></div>
+      <button onclick="add('${p.id}')" ${p.stock ? "" : "disabled"}>Add</button>
+    </div>`).join("");
+  showCart(await api("/api/cart"));
+})();
+</script>
+</body>
+</html>

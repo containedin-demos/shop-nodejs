@@ -1,0 +1,14 @@
+{
+  "name": "shop-nodejs",
+  "version": "1.0.0",
+  "description": "A small Node.js shop: a product catalog, a cart and a page. A demo app for ContainedIn.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
