@@ -33,8 +33,9 @@ cd /app && npm ci && npm test
 (setsid npm start >/tmp/shop.log 2>&1 &)
 ```
 
-Then ask ContainedIn for the preview URL of port 3000 (`get_endpoint` in the SDK, or the
-`public_url` tool over MCP) and open it in your browser.
+Then ask ContainedIn for the preview URL of port 3000 and open it in your browser:
+`env.public_url(3000)` in the Python SDK, `await env.publicUrl(3000)` in the Node SDK, or the
+`public_url` tool over MCP ([SDK reference](https://containedin.com/docs/reference/sdk)).
 
 ## Licence
 
