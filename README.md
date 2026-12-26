@@ -1,7 +1,7 @@
 # shop-nodejs
 
-A small Node.js shop, used as the example app in the [ContainedIn](https://containedin.com) docs:
-a product catalog, a cart and a page. No dependencies beyond Node.js itself (20 or later).
+A small Node.js shop that we use as the example app in the [ContainedIn](https://containedin.com) docs.
+It has a product catalog, a cart and a page. You don't need anything beyond Node.js itself (20 or later).
 
 ```sh
 npm ci       # nothing to install, but it is the command the docs use
@@ -21,7 +21,7 @@ npm start    # the shop on http://localhost:3000 (PORT changes it)
 | `POST /api/cart` | add `{"id": "mug", "quantity": 2}`; 409 if not enough stock |
 | `DELETE /api/cart` | empty the cart |
 
-Prices are in cents. The cart is kept in memory, so it is empty again after a restart.
+Prices are in cents. The shop keeps the cart in memory, so it's empty again after a restart.
 
 ## Run it on ContainedIn
 
@@ -33,7 +33,7 @@ cd /app && npm ci && npm test
 (setsid npm start >/tmp/shop.log 2>&1 &)
 ```
 
-Then ask ContainedIn for the preview URL of port 3000 and open it in your browser:
+Then ask ContainedIn for the preview URL of port 3000 and open it in your browser. That's
 `env.public_url(3000)` in the Python SDK, `await env.publicUrl(3000)` in the Node SDK, or the
 `public_url` tool over MCP ([SDK reference](https://containedin.com/docs/reference/sdk)).
 
