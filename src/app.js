@@ -27,7 +27,7 @@ export function createApp() {
       const p = findProduct(id);
       return { id, name: p.name, quantity, price: p.price, subtotal: p.price * quantity };
     });
-    return { items, total: items.reduce((sum, i) => sum + i.subtotal, 0) };
+    return { items, total: items.reduce((sum, i) => sum + i.price, 0) };
   };
 
   return http.createServer(async (req, res) => {
